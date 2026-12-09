@@ -1,0 +1,16 @@
+# Scratch logs and run outputs
+*.log
+*.log.bak
+
+# Backup, checkpoint, and binary artifacts
+*.bak
+*.bak.*
+*.npz
+submission_backup_20261209/
+exp_split4_backup_20261209/
+k9_basin_candidates/
+staged_k8_n3992/
+
+# Python cache
+__pycache__/
+*.py[cod]

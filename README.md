@@ -13,7 +13,7 @@ Verified submission package for **Dense Kuramoto networks that do not synchroniz
     - Refined centre: $\|\nabla V(\theta^*)\|_2 \le 4.10 \times 10^{-48}$, Newton move $= 9.0 \times 10^{-13} \le 10^{-4}$ (input $\|\nabla V(\theta_0)\|_2 = 1.32 \times 10^{-11}$, order parameter $|r| = 0.0319$)
     - Stability: $\lambda_{\min}(H_{\text{red}}) \ge \lambda_0 = 3.3440 \times 10^{-2}$ ($\lambda_{\min}$ estimate $6.6883 \times 10^{-2}$, shift $3.3442 \times 10^{-2}$, Higham rounding bound $1.80 \times 10^{-6}$, entry bound $4.00 \times 10^{-10}$)
     - Existence & Non-synchrony: unique strictly stable equilibrium within $r = 2.45 \times 10^{-46}$, $\text{sep} = \max_i d_{S^1}(\theta_i, \theta_0) = 3.047 \ge 0.1 + 2r$
-    - Runtime: `2588s` (`RSI_CHECK_WORKERS=8`, records version `925e36fd4b7b`)
+    - Runtime: `2142s` (`RSI_CHECK_WORKERS=8`, records version `925e36fd4b7b`)
 - **Prior Baseline Checkpoint (`scratch/best_checkpoints/submission_backup_k8_n3992_d2743/`)**:
   - $n = 3992$, $\delta = 2743$, $\Delta = 2744$, $\mu = 2743/3991 = 0.6872964$ (`L0`, `check.py` score `17.8690`)
 
@@ -29,8 +29,8 @@ Verified submission package for **Dense Kuramoto networks that do not synchroniz
 
 - **Agentic Workflow**: Google Antigravity (`agy`) CLI with Gemini models for solver iteration, packaging, and audit workflows.
 - **Numerical Stack**: Python 3 with NumPy and SciPy (`scipy.optimize`, `scipy.linalg`) for analytic-Jacobian SLSQP epigraph optimization, balanced graph realization, and Cholesky/Newton polishing.
-- **Execution & Verification**: Linux compute engine VM execution, structural/stability verification and `task_pkg/tasks/kuramoto-dense-graphs/tests/check.py` validation, and repository management via GitHub CLI (`gh`).
+- **Execution & Verification**: Linux compute engine VM execution, structural/stability verification and the official `kuramoto-dense-graphs` `tests/check.py` validation, and repository management via GitHub CLI (`gh`).
 
 ## 4. Contributor
 
-Contributor: Demetrio Belenky | Independent researcher | radiatus-generis | solver
+Contributor: Demetrio Belenky | Independent researcher | | radiatus-generis | solver

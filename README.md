@@ -5,16 +5,17 @@ Verified submission package for **Dense Kuramoto networks that do not synchroniz
 ## 1. Results Summary
 
 - **Promoted Submission (`submission/graph.txt`, `submission/theta.txt`)**:
-  - **Source Candidate**: `unr_k8_warm_13` ($k=8$ unrestricted cluster blowup, `mu_cont = 0.687472`, `lam_inter = 1.00e-05`)
-  - **Graph (`submission/graph.txt`)**: $n = 3992$, `nonedges` format (`2` header lines + `2,490,232` non-edge pair lines = `2,490,234` total lines; `23,517,556` bytes)
-  - **Phases (`submission/theta.txt`)**: `3,992` phase lines (`79,940` bytes)
-  - **Connectivity**: $\delta = 2743$, $\Delta = 2744$, **$\mu = 2743/3991 = 0.687296$**
-  - **Equilibrium & Stability**:
-    - $\|\nabla V(\theta)\|_\infty = 8.53 \times 10^{-12}$ (`||grad||_2 = 2.390e-10`)
-    - $\text{sep} = \max_i d_{S^1}(\theta_i, \theta_0) = 3.1416$
-    - `PD(H_red - 1e-4*I) = True`, $\lambda_0 = 6.466 \times 10^{-3}$, $16 \|\nabla V\|_2 \Delta < \lambda_0^2 = \text{True}$
-- **Scaled $N \le 400$ `check.py` Sanity Check**:
-  - $n = 400$, $\delta = 273$, $\mu = 0.684211$ → `valid: true`, `milestone: L0`, `score: 10.3116`
+  - **Source Candidate**: `k8_n3999_d2752` (asymmetric unequal-weight $k=8$ split-4 continuum blowup `cont_k8_mu0.690386.json` with randomized degree-balanced expander realization, exact `w_act` SLSQP polish, integer edge-count search, and chord-Newton refinement)
+  - **Graph (`submission/graph.txt`)**: $n = 3999$, `nonedges` format (`2` header lines + `2,414,345` non-edge pair lines = `2,414,347` total lines; `22,852,347` bytes; SHA-256 `1871ad58...`)
+  - **Phases (`submission/theta.txt`)**: `3,999` phase lines (`80,890` bytes; SHA-256 `7106069a...`)
+  - **Connectivity**: $\delta = 2752$, $\Delta = 2848$, **$\mu = 2752/3998 = 0.6883442$** (surpasses the $11/16 = 0.6875$ L1 milestone)
+  - **Official `tests/check.py` Certificate (`valid: true`, `level: A`, `milestone: L1`, `score: 20.435`)**:
+    - Refined centre: $\|\nabla V(\theta^*)\|_2 \le 4.10 \times 10^{-48}$, Newton move $= 9.0 \times 10^{-13} \le 10^{-4}$ (input $\|\nabla V(\theta_0)\|_2 = 1.32 \times 10^{-11}$, order parameter $|r| = 0.0319$)
+    - Stability: $\lambda_{\min}(H_{\text{red}}) \ge \lambda_0 = 3.3440 \times 10^{-2}$ ($\lambda_{\min}$ estimate $6.6883 \times 10^{-2}$, shift $3.3442 \times 10^{-2}$, Higham rounding bound $1.80 \times 10^{-6}$, entry bound $4.00 \times 10^{-10}$)
+    - Existence & Non-synchrony: unique strictly stable equilibrium within $r = 2.45 \times 10^{-46}$, $\text{sep} = \max_i d_{S^1}(\theta_i, \theta_0) = 3.047 \ge 0.1 + 2r$
+    - Runtime: `2588s` (`RSI_CHECK_WORKERS=8`, records version `925e36fd4b7b`)
+- **Prior Baseline Checkpoint (`scratch/best_checkpoints/submission_backup_k8_n3992_d2743/`)**:
+  - $n = 3992$, $\delta = 2743$, $\Delta = 2744$, $\mu = 2743/3991 = 0.6872964$ (`L0`, `check.py` score `17.8690`)
 
 ## 2. Solver Pipeline
 
